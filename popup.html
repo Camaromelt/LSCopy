@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>LS Copy</h1>
+      <p class="source-url" id="sourceUrl"></p>
+    </header>
+
+    <div class="search-bar">
+      <span class="search-icon">&#x1F50D;</span>
+      <input type="text" id="searchInput" placeholder="Filter by key or value..." autocomplete="off">
+      <span id="searchClear" class="search-clear hidden">&times;</span>
+    </div>
+
+    <div class="toolbar">
+      <button id="refreshBtn" class="btn btn-icon" title="Refresh">&#x21bb;</button>
+      <span id="matchCount" class="match-count"></span>
+      <div class="spacer"></div>
+      <button id="selectAllBtn" class="btn btn-small">Select All</button>
+      <button id="deselectAllBtn" class="btn btn-small">Deselect All</button>
+    </div>
+
+    <div id="emptyState" class="empty-state hidden">
+      No localStorage items on this page.
+    </div>
+
+    <ul id="itemList" class="item-list"></ul>
+
+    <div class="actions">
+      <button id="copyBtn" class="btn btn-primary" disabled>
+        <span class="btn-icon-left">&#x1F4CB;</span> Copy Selected
+      </button>
+      <button id="pasteBtn" class="btn btn-accent" disabled>
+        <span class="btn-icon-left">&#x1F4E5;</span> Paste to Page
+      </button>
+    </div>
+
+    <div id="clipboard" class="clipboard hidden">
+      <div class="clipboard-header">
+        <span>&#x1F4CE; Clipboard</span>
+        <span id="clipCount" class="badge">0</span>
+        <button id="clearClipBtn" class="btn btn-small btn-danger">Clear</button>
+      </div>
+      <div id="clipList" class="clip-entries"></div>
+    </div>
+
+    <div class="import-section">
+      <div class="import-header">
+        <span>&#x1F4E6; Import JSON</span>
+        <button id="importToggleBtn" class="btn btn-small">Show</button>
+      </div>
+      <div id="importBody" class="import-body hidden">
+        <textarea id="importTextarea" placeholder='Paste JSON here, e.g. {"key": "value", ...}'></textarea>
+        <div class="import-error hidden" id="importError"></div>
+        <button id="importPasteBtn" class="btn btn-accent import-paste-btn">
+          <span class="btn-icon-left">&#x1F4E5;</span> Import to Page
+        </button>
+      </div>
+    </div>
+
+    <div id="toast" class="toast hidden"></div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
